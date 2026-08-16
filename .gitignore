@@ -1,0 +1,7 @@
+# Runtime state
+count.txt
+
+# Archives and operating-system files
+*.zip
+Thumbs.db
+.DS_Store

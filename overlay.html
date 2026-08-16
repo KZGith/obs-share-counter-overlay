@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>OBS Share Counter Overlay</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="overlay-page">
+    <main class="overlay-shell" aria-live="polite">
+      <section class="counter-overlay" data-counter-root>
+        <div class="share-mark platform-facebook" data-platform-mark aria-label="Facebook">
+          <svg class="platform-logo facebook-logo is-active" data-platform="facebook" viewBox="0 0 320 512" role="img" aria-label="Facebook">
+            <path d="M279.1 288l14.2-92.7h-88.9v-60.1c0-25.4 12.4-50.1 52.2-50.1H297V6.3S260.4 0 225.4 0c-73.2 0-121.1 44.4-121.1 124.7v70.6H22.9V288h81.4v224h100.2V288z"></path>
+          </svg>
+          <svg class="platform-logo youtube-logo" data-platform="youtube" viewBox="0 0 96 68" role="img" aria-label="YouTube">
+            <rect x="2" y="2" width="92" height="64" rx="16"></rect>
+            <path d="M40 20 68 34 40 48z"></path>
+          </svg>
+        </div>
+
+        <div class="counter-body">
+          <div class="counter-copy">
+            <span class="counter-label" data-status-label>SHARES:</span>
+            <span class="counter-value">
+              <strong data-count>0</strong><span class="slash">/</span><span data-goal>30</span>
+            </span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" data-progress-track>
+            <div class="progress-fill" data-progress-fill></div>
+            <span class="progress-percent" data-progress-percent>0%</span>
+          </div>
+        </div>
+
+        <div class="goal-panel">
+          <svg class="lock-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <path class="lock-shackle" d="M15 21v-5a9 9 0 0 1 18 0v5"></path>
+            <path class="lock-body" d="M10 21h28v21H10z"></path>
+            <circle class="lock-hole" cx="24" cy="31" r="3"></circle>
+          </svg>
+          <span class="goal-copy" data-goal-copy>UNLOCKS AT<br /><b>30 SHARES</b></span>
+        </div>
+      </section>
+    </main>
+
+    <main class="embedded-controls" aria-label="Share counter controls">
+      <div class="simple-readout">SHARES: <strong data-control-count>0</strong> / 30</div>
+      <div class="simple-buttons">
+        <button type="button" data-action="decrement">−1</button>
+        <button class="add" type="button" data-action="increment">+1</button>
+      </div>
+      <form data-set-form>
+        <input data-manual-input type="number" min="0" max="999" placeholder="Set number" aria-label="Set number" />
+        <button type="submit">SET</button>
+      </form>
+      <button class="simple-reset" type="button" data-action="reset">RESET</button>
+    </main>
+
+    <script src="counter.js"></script>
+  </body>
+</html>

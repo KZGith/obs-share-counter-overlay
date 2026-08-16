@@ -1,0 +1,70 @@
+# OBS Share Counter
+
+A small, dependency-free share counter for OBS Studio. It uses one slim gaming-style overlay, fills a progress bar, and plays a bright green **ROOM UNLOCKED!** effect when the count reaches 30.
+
+The left badge automatically fades between the Facebook and YouTube logos every three seconds.
+
+## Features
+
+- Transparent 900 × 240 OBS Browser Source
+- Animated progress bar and 30-share unlock effect
+- Facebook and YouTube platform indicator rotation
+- OBS dock controls for +1, −1, manual set, and reset
+- Persistent local count with no cloud account required
+- Silent Stream Deck actions for +1, −1, reset, and instant unlock
+
+## Files
+
+- `overlay.html` — the transparent 900 × 240 overlay for OBS
+- `START SHARE COUNTER.bat` — starts the small local connection used by OBS
+- `share-counter-server.ps1` — keeps the overlay and controller synchronized
+- `Stream Deck Buttons` — silent Stream Deck action files
+- `styles.css` and `counter.js` — shared design and behavior
+
+The count is saved in `count.txt`, so closing and reopening OBS does not reset it.
+
+## Windows / OBS Studio setup
+
+1. Extract the ZIP to a permanent folder. Do not move individual files out of the folder.
+2. Double-click **START SHARE COUNTER.bat** and keep its small window open while using OBS.
+3. In OBS, under **Sources**, click **+** → **Browser**.
+4. Name it `Share Counter`, leave **Local file** off, and enter `http://127.0.0.1:8913/overlay.html`.
+5. Set **Width** to `900` and **Height** to `240`, then click **OK**.
+6. Resize and position the source on your stream as needed.
+
+## Open the controls
+
+For the most reliable live syncing, open the controller inside OBS:
+
+1. In OBS, choose **Docks** → **Custom Browser Docks**.
+2. Name the dock `Share Counter Controls`.
+3. Enter `http://127.0.0.1:8913/overlay.html#control`.
+4. Click **Apply**, then keep the new dock beside your OBS controls.
+
+Use **+1**, **−1**, **Set**, or **Reset**. The controller also supports keyboard shortcuts when it is focused: **Up/+** adds, **Down/−** subtracts, and **0** resets.
+
+## Stream Deck buttons
+
+In Stream Deck, drag a **System → Open** action onto a key, then choose one of the silent files inside `Stream Deck Buttons`:
+
+- `SHARES +1.vbs`
+- `SHARES -1.vbs`
+- `SHARES RESET.vbs`
+- `ROOM UNLOCK.vbs`
+
+These actions work without bringing OBS or the control dock into focus. `START SHARE COUNTER.bat` must be running.
+
+## Notes
+
+- The counter is capped between 0 and 999.
+- The unlock goal is fixed at 30 in `counter.js` (`const GOAL = 30`).
+- No internet connection, plugin, account, or installation is required.
+- The Facebook and YouTube marks are simple platform indicators and rotate every three seconds.
+
+## Technology
+
+HTML, CSS, JavaScript, PowerShell, and VBScript. No third-party packages or build step are required.
+
+## License
+
+MIT
