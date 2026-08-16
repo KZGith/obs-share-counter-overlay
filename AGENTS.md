@@ -7,6 +7,7 @@
 - `styles.css`: complete visual system for both pages.
 - `counter.js`: shared state, persistence, syncing, and controls.
 - `share-counter-server.ps1`: local HTTP server and count API.
+- `START SHARE COUNTER.vbs`: Stream Deck-safe launcher for the local server.
 - `Stream Deck Buttons/`: silent Stream Deck actions.
 - `streamlabs-connector.js`: Streamlabs Socket.IO listener for Facebook Share events.
 

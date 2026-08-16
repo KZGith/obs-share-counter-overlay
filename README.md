@@ -17,6 +17,7 @@ The left badge automatically fades between the Facebook and YouTube logos every 
 ## Files
 
 - `overlay.html` — the transparent 900 × 240 overlay for OBS
+- `START SHARE COUNTER.vbs` — reliable launcher for Stream Deck and Windows
 - `START SHARE COUNTER.bat` — starts the small local connection used by OBS
 - `share-counter-server.ps1` — keeps the overlay and controller synchronized
 - `Stream Deck Buttons` — silent Stream Deck action files
@@ -27,7 +28,7 @@ The count is saved in `count.txt`, so closing and reopening OBS does not reset i
 ## Windows / OBS Studio setup
 
 1. Extract the ZIP to a permanent folder. Do not move individual files out of the folder.
-2. Double-click **START SHARE COUNTER.bat** and keep its small window open while using OBS.
+2. Double-click **START SHARE COUNTER.vbs** and keep its small window open while using OBS.
 3. In OBS, under **Sources**, click **+** → **Browser**.
 4. Name it `Share Counter`, leave **Local file** off, and enter `http://127.0.0.1:8913/overlay.html`.
 5. Set **Width** to `900` and **Height** to `240`, then click **OK**.
@@ -48,12 +49,13 @@ Use **+1**, **−1**, **Set**, or **Reset**. The controller also supports keyboa
 
 In Stream Deck, drag a **System → Open** action onto a key, then choose one of the silent files inside `Stream Deck Buttons`:
 
+- `START SHARE COUNTER.vbs` (in the main project folder)
 - `SHARES +1.vbs`
 - `SHARES -1.vbs`
 - `SHARES RESET.vbs`
 - `ROOM UNLOCK.vbs`
 
-These actions work without bringing OBS or the control dock into focus. `START SHARE COUNTER.bat` must be running.
+These actions work without bringing OBS or the control dock into focus. Launch `START SHARE COUNTER.vbs` first.
 
 ## Automatic Facebook shares
 
