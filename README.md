@@ -12,6 +12,7 @@ The left badge automatically fades between the Facebook and YouTube logos every 
 - OBS dock controls for +1, −1, manual set, and reset
 - Persistent local count with no cloud account required
 - Silent Stream Deck actions for +1, −1, reset, and instant unlock
+- Automatic Facebook Share counting through Streamlabs real-time events
 
 ## Files
 
@@ -53,6 +54,12 @@ In Stream Deck, drag a **System → Open** action onto a key, then choose one of
 - `ROOM UNLOCK.vbs`
 
 These actions work without bringing OBS or the control dock into focus. `START SHARE COUNTER.bat` must be running.
+
+## Automatic Facebook shares
+
+When `streamlabs-token.txt` contains your private Streamlabs Socket API token, `START SHARE COUNTER.bat` also starts the real-time connector. Every Facebook Share event received by Streamlabs adds one to the counter automatically. The token and event log are ignored by Git and must never be published.
+
+YouTube share events are not provided through this Streamlabs connection.
 
 ## Notes
 

@@ -1,5 +1,7 @@
 # Runtime state
 count.txt
+streamlabs-token.txt
+streamlabs-events.log
 
 # Archives and operating-system files
 *.zip

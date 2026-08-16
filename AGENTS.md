@@ -8,12 +8,14 @@
 - `counter.js`: shared state, persistence, syncing, and controls.
 - `share-counter-server.ps1`: local HTTP server and count API.
 - `Stream Deck Buttons/`: silent Stream Deck actions.
+- `streamlabs-connector.js`: Streamlabs Socket.IO listener for Facebook Share events.
 
 ## Conventions
 
 - Keep the project dependency-free and usable through the local HTTP server.
 - Keep the OBS overlay canvas at 900 × 240 pixels.
 - Persist the shared count in the ignored runtime file `count.txt`.
+- Never commit `streamlabs-token.txt` or `streamlabs-events.log`.
 - Avoid external fonts, remote assets, copyrighted logos, and game artwork.
 
 ## Verification
