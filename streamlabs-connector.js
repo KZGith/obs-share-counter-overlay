@@ -7,9 +7,56 @@
   const root = __dirname;
   const tokenFile = path.join(root, "streamlabs-token.txt");
   const logFile = path.join(root, "streamlabs-events.log");
+  const pidFile = path.join(root, "streamlabs-connector.pid");
   const localActionUrl = "http://127.0.0.1:8913/api/action?name=increment";
   const seen = new Set();
   let retryDelay = 2000;
+
+  const processIsRunning = (pid) => {
+    if (!Number.isInteger(pid) || pid <= 0) return false;
+    try {
+      process.kill(pid, 0);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const acquireProcessLock = () => {
+    if (fs.existsSync(pidFile)) {
+      const existingPid = Number.parseInt(fs.readFileSync(pidFile, "utf8").trim(), 10);
+      if (existingPid !== process.pid && processIsRunning(existingPid)) {
+        console.log("Streamlabs connector is already running.");
+        return false;
+      }
+      fs.rmSync(pidFile, { force: true });
+    }
+
+    try {
+      fs.writeFileSync(pidFile, String(process.pid), { encoding: "utf8", flag: "wx" });
+    } catch (error) {
+      if (error.code === "EEXIST") {
+        console.log("Streamlabs connector is already starting.");
+        return false;
+      }
+      throw error;
+    }
+
+    const releaseProcessLock = () => {
+      try {
+        if (fs.readFileSync(pidFile, "utf8").trim() === String(process.pid)) {
+          fs.rmSync(pidFile, { force: true });
+        }
+      } catch {
+        // The lock was already removed.
+      }
+    };
+
+    process.once("exit", releaseProcessLock);
+    process.once("SIGINT", () => process.exit(0));
+    process.once("SIGTERM", () => process.exit(0));
+    return true;
+  };
 
   const log = (message) => {
     const line = `${new Date().toISOString()} ${message}`;
@@ -114,5 +161,6 @@
     return;
   }
 
+  if (!acquireProcessLock()) return;
   connect();
 })();

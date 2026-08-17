@@ -21,7 +21,20 @@ function Send-Response($stream, [int]$status, [string]$contentType, [byte[]]$bod
     $stream.Flush()
 }
 
-$listener.Start()
+try {
+    $listener.Start()
+} catch [System.Net.Sockets.SocketException] {
+    try {
+        $response = Invoke-WebRequest -Uri "http://127.0.0.1:$port/api/count" -UseBasicParsing -TimeoutSec 2
+        if ($response.StatusCode -eq 200) {
+            Write-Host "Share Counter is already running. You can close this window."
+            exit 0
+        }
+    } catch {
+        # The port is occupied by something other than this Share Counter.
+    }
+    throw
+}
 Write-Host "Share Counter is running. Keep this window open while OBS is open."
 Write-Host "Overlay: http://127.0.0.1:$port/overlay.html"
 

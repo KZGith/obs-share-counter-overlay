@@ -29,7 +29,7 @@ The count is saved in `count.txt`, so closing and reopening OBS does not reset i
 ## Windows / OBS Studio setup
 
 1. Extract the ZIP to a permanent folder. Do not move individual files out of the folder.
-2. Double-click **START SHARE COUNTER.vbs** and keep its small window open while using OBS.
+2. Double-click **START SHARE COUNTER.vbs** and keep its small window open while using OBS. Pressing Start again is safe: it reuses the running counter instead of opening a duplicate.
 3. In OBS, under **Sources**, click **+** → **Browser**.
 4. Name it `Share Counter`, leave **Local file** off, and enter `http://127.0.0.1:8913/overlay.html`.
 5. Set **Width** to `900` and **Height** to `240`, then click **OK**.
@@ -57,6 +57,8 @@ In Stream Deck, drag a **System → Open** action onto a key, then choose one of
 - `ROOM UNLOCK.vbs`
 
 These actions work without bringing OBS or the control dock into focus. Launch `START SHARE COUNTER.vbs` first.
+
+The launcher is single-instance. Repeated Stream Deck presses will not start duplicate servers or duplicate Streamlabs listeners, so one share cannot be counted twice.
 
 ## Automatic Facebook shares
 
