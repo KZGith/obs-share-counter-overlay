@@ -88,13 +88,19 @@ try {
                 "/overlay.html" = @("overlay.html", "text/html; charset=utf-8")
                 "/styles.css" = @("styles.css", "text/css; charset=utf-8")
                 "/counter.js" = @("counter.js", "application/javascript; charset=utf-8")
+                "/unlock-sound.mp3" = @("unlock-sound.mp3", "audio/mpeg")
             }
             if (-not $files.ContainsKey($path)) {
                 Send-Response $stream 404 "text/plain; charset=utf-8" ([Text.Encoding]::UTF8.GetBytes("Not found"))
                 continue
             }
             $entry = $files[$path]
-            $bytes = [IO.File]::ReadAllBytes((Join-Path $root $entry[0]))
+            $assetPath = Join-Path $root $entry[0]
+            if (-not (Test-Path -LiteralPath $assetPath -PathType Leaf)) {
+                Send-Response $stream 404 "text/plain; charset=utf-8" ([Text.Encoding]::UTF8.GetBytes("Not found"))
+                continue
+            }
+            $bytes = [IO.File]::ReadAllBytes($assetPath)
             Send-Response $stream 200 $entry[1] $bytes
         } finally {
             $client.Close()

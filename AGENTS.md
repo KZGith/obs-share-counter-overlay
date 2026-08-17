@@ -16,7 +16,7 @@
 - Keep the project dependency-free and usable through the local HTTP server.
 - Keep the OBS overlay canvas at 900 × 240 pixels.
 - Persist the shared count in the ignored runtime file `count.txt`.
-- Never commit `streamlabs-token.txt` or `streamlabs-events.log`.
+- Never commit `streamlabs-token.txt`, `streamlabs-events.log`, or user-supplied `unlock-sound.mp3`.
 - Avoid external fonts, remote assets, copyrighted logos, and game artwork.
 
 ## Verification

@@ -2,6 +2,7 @@
 count.txt
 streamlabs-token.txt
 streamlabs-events.log
+unlock-sound.mp3
 
 # Archives and operating-system files
 *.zip

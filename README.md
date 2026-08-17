@@ -8,6 +8,7 @@ The left badge automatically fades between the Facebook and YouTube logos every 
 
 - Transparent 900 × 240 OBS Browser Source
 - Animated progress bar and 30-share unlock effect
+- One-time unlock sound when the count crosses 30
 - Facebook and YouTube platform indicator rotation
 - OBS dock controls for +1, −1, manual set, and reset
 - Persistent local count with no cloud account required
@@ -62,6 +63,12 @@ These actions work without bringing OBS or the control dock into focus. Launch `
 When `streamlabs-token.txt` contains your private Streamlabs Socket API token, `START SHARE COUNTER.bat` also starts the real-time connector. Every Facebook Share event received by Streamlabs adds one to the counter automatically. The token and event log are ignored by Git and must never be published.
 
 YouTube share events are not provided through this Streamlabs connection.
+
+## Unlock sound
+
+Place an MP3 named `unlock-sound.mp3` in the main project folder. The overlay plays it once whenever the counter moves from below 30 to 30 or higher. The controls page stays silent so the sound does not play twice.
+
+The audio file is intentionally excluded from GitHub; only use audio you have permission to stream.
 
 ## Notes
 

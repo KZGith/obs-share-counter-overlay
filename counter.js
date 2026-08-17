@@ -1,7 +1,8 @@
 (() => {
   "use strict";
 
-  if (location.hash === "#control") document.body.classList.add("control-mode");
+  const isControlMode = location.hash === "#control";
+  if (isControlMode) document.body.classList.add("control-mode");
 
   const STORAGE_KEY = "obs-share-counter-count";
   const GOAL = 30;
@@ -14,7 +15,17 @@
   };
 
   let currentCount = clampCount(localStorage.getItem(STORAGE_KEY) || 0);
+  let lastRenderedCount = currentCount;
   const readCount = () => currentCount;
+
+  const unlockSound = document.querySelector("[data-unlock-sound]");
+  const playUnlockSound = () => {
+    if (isControlMode || !unlockSound) return;
+    unlockSound.currentTime = 0;
+    unlockSound.play().catch(() => {
+      // OBS normally permits audio playback; browsers may require a user gesture.
+    });
+  };
 
   const writeCount = async (value) => {
     const count = clampCount(value);
@@ -40,6 +51,7 @@
   const render = (count = readCount()) => {
     const percent = Math.min(100, Math.round((count / GOAL) * 100));
     const unlocked = count >= GOAL;
+    const crossedGoal = lastRenderedCount < GOAL && unlocked;
 
     document.querySelectorAll("[data-counter-root]").forEach((root) => {
       root.classList.toggle("is-unlocked", unlocked);
@@ -59,6 +71,9 @@
       element.textContent = count;
       element.classList.toggle("unlocked", unlocked);
     });
+
+    if (crossedGoal) playUnlockSound();
+    lastRenderedCount = count;
   };
 
   let savedTimer;
